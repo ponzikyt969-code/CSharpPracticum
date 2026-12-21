@@ -101,3 +101,128 @@ ffe8739 feat: task 45 - library with unit tests
 911a0d0 feat: task 44 - todo list
 216fdcd feat: task 43 - catch order
 ```
+
+## Task 48 — tags
+```text
+$ git tag -a v1.0.0 -m "Release v1.0.0"
+$ git tag
+v1.0.0
+
+$ git show v1.0.0 --stat
+tag v1.0.0
+Tagger: Кирилл Усков <yskovkirill66@gmail.com>
+Date:   Tue Dec 22 00:40:02 2026 +0300
+
+Release v1.0.0
+
+commit cc502a2d12d463fcee1a0cc0b74dead299f0eeb5
+Merge: 749de27 88123d4
+Author: Кирилл Усков <yskovkirill66@gmail.com>
+Date:   Tue Dec 22 00:40:00 2026 +0300
+
+    Merge branch 'level-3'
+
+ CSharpPracticum.Tests/CSharpPracticum.Tests.csproj | 18 +++++
+ CSharpPracticum.Tests/LibraryTests.cs              | 75 +++++++++++++++++++
+ CSharpPracticum/Tasks/Level3/Library/Book.cs       | 16 +++++
+ .../Tasks/Level3/Library/BookLibrary.cs            | 42 +++++++++++
+ CSharpPracticum/Tasks/Level3/Library/Reader.cs     | 18 +++++
+ CSharpPracticum/Tasks/Level3/Task36_Duplicates.cs  | 52 ++++++++++++++
+ CSharpPracticum/Tasks/Level3/Task37_Fibonacci.cs   | 59 +++++++++++++++
+ .../Tasks/Level3/Task38_ListBenchmark.cs           | 57 +++++++++++++++
+ .../Tasks/Level3/Task39_EvenGenerator.cs           | 38 ++++++++++
+ .../Tasks/Level3/Task40_AsyncDownload.cs           | 49 +++++++++++++
+ CSharpPracticum/Tasks/Level3/Task41_WhenAll.cs     | 47 ++++++++++++
+ .../Tasks/Level3/Task42_Cancellation.cs            | 46 ++++++++++++
+ CSharpPracticum/Tasks/Level3/Task43_CatchOrder.cs  | 72 +++++++++++++++++++
+ CSharpPracticum/Tasks/Level3/Task44_TodoApp.cs     | 84 ++++++++++++++++++++++
+ CSharpPracticum/Tasks/Level3/Task45_LibraryDemo.cs | 47 ++++++++++++
+ CSharpPracticum/Tasks/Level3/Task46_GitStash.cs    | 20 ++++++
+ CSharpPracticum/Tasks/Level3/Task47_GitRebase.cs   | 20 ++++++
+ CSharpPracticum/Tasks/Level3/TodoList/TaskItem.cs  | 14 ++++
+ .../Tasks/Level3/TodoList/TaskRepository.cs        | 80 +++++++++++++++++++++
+ .../Tasks/Level3/TodoList/TaskService.cs           | 29 ++++++++
+ Practicum.sln                                      |  6 ++
+ docs/squash-demo.md                                |  4 ++
+ git-notes.md                                       | 43 +++++++++++
+ 23 files changed, 936 insertions(+)
+```
+Отправка тега: `git push origin v1.0.0`.
+
+## Task 49 — reflog
+```text
+$ git log --oneline -3
+d2cbac0 docs: task 49 - commit to be restored
+c5e59c1 feat: task 49 - git reflog description
+67c9915 docs: task 48 - add tag notes
+
+$ git reset --hard HEAD~1
+HEAD is now at c5e59c1 feat: task 49 - git reflog description
+
+$ git log --oneline -3
+c5e59c1 feat: task 49 - git reflog description
+67c9915 docs: task 48 - add tag notes
+cc502a2 Merge branch 'level-3'
+
+$ git reflog -5
+c5e59c1 HEAD@{0}: reset: moving to HEAD~1
+d2cbac0 HEAD@{1}: commit: docs: task 49 - commit to be restored
+c5e59c1 HEAD@{2}: commit: feat: task 49 - git reflog description
+67c9915 HEAD@{3}: commit: docs: task 48 - add tag notes
+cc502a2 HEAD@{4}: merge main: Fast-forward
+
+$ git reset --hard d2cbac0
+HEAD is now at d2cbac0 docs: task 49 - commit to be restored
+
+$ git log --oneline -3
+d2cbac0 docs: task 49 - commit to be restored
+c5e59c1 feat: task 49 - git reflog description
+67c9915 docs: task 48 - add tag notes
+
+$ git reflog -6
+d2cbac0 HEAD@{0}: reset: moving to d2cbac0
+c5e59c1 HEAD@{1}: reset: moving to HEAD~1
+d2cbac0 HEAD@{2}: commit: docs: task 49 - commit to be restored
+c5e59c1 HEAD@{3}: commit: feat: task 49 - git reflog description
+67c9915 HEAD@{4}: commit: docs: task 48 - add tag notes
+cc502a2 HEAD@{5}: merge main: Fast-forward
+```
+
+## Task 50 — bisect
+Коммит «refactor: task 50 - simplify loop» заменил `i <= n` на `i < n`.
+```text
+$ git bisect start
+status: waiting for both good and bad commits
+$ git bisect bad
+status: waiting for good commit(s), bad commit known
+$ git bisect good 6212557
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[0a033a1ddd168b5d80276eb62fb71c229725a663] docs: task 50 - bisect demo step 5
+# проверка через меню: SumUpTo(10) = 55
+$ git bisect good
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[2a08551cd9c2b45fd474f73c536bd1d93f51d443] docs: task 50 - bisect demo step 8
+# проверка через меню: SumUpTo(10) = 45
+$ git bisect bad
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[8439b433a3745d0333b9a24cc2f6231bb4e4ddc3] docs: task 50 - bisect demo step 7
+# проверка через меню: SumUpTo(10) = 45
+$ git bisect bad
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[9fd563d8002c96473da467cb86ea135b7100d8d7] refactor: task 50 - simplify loop
+# проверка через меню: SumUpTo(10) = 45
+$ git bisect bad
+9fd563d8002c96473da467cb86ea135b7100d8d7 is the first bad commit
+commit 9fd563d8002c96473da467cb86ea135b7100d8d7
+Author: Кирилл Усков <yskovkirill66@gmail.com>
+Date:   Tue Dec 22 00:40:02 2026 +0300
+
+    refactor: task 50 - simplify loop
+
+ CSharpPracticum/Tasks/Level3/Task50_GitBisect.cs | 2 +-
+ docs/bisect-demo.md                              | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+$ git bisect reset
+Previous HEAD position was 9fd563d refactor: task 50 - simplify loop
+Switched to branch 'feature/bisect-demo'
+```
