@@ -187,3 +187,42 @@ c5e59c1 HEAD@{3}: commit: feat: task 49 - git reflog description
 67c9915 HEAD@{4}: commit: docs: task 48 - add tag notes
 cc502a2 HEAD@{5}: merge main: Fast-forward
 ```
+
+## Task 50 — bisect
+Коммит «refactor: task 50 - simplify loop» заменил `i <= n` на `i < n`.
+```text
+$ git bisect start
+status: waiting for both good and bad commits
+$ git bisect bad
+status: waiting for good commit(s), bad commit known
+$ git bisect good 6212557
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[0a033a1ddd168b5d80276eb62fb71c229725a663] docs: task 50 - bisect demo step 5
+# проверка через меню: SumUpTo(10) = 55
+$ git bisect good
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[2a08551cd9c2b45fd474f73c536bd1d93f51d443] docs: task 50 - bisect demo step 8
+# проверка через меню: SumUpTo(10) = 45
+$ git bisect bad
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[8439b433a3745d0333b9a24cc2f6231bb4e4ddc3] docs: task 50 - bisect demo step 7
+# проверка через меню: SumUpTo(10) = 45
+$ git bisect bad
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[9fd563d8002c96473da467cb86ea135b7100d8d7] refactor: task 50 - simplify loop
+# проверка через меню: SumUpTo(10) = 45
+$ git bisect bad
+9fd563d8002c96473da467cb86ea135b7100d8d7 is the first bad commit
+commit 9fd563d8002c96473da467cb86ea135b7100d8d7
+Author: Кирилл Усков <yskovkirill66@gmail.com>
+Date:   Tue Dec 22 00:40:02 2026 +0300
+
+    refactor: task 50 - simplify loop
+
+ CSharpPracticum/Tasks/Level3/Task50_GitBisect.cs | 2 +-
+ docs/bisect-demo.md                              | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+$ git bisect reset
+Previous HEAD position was 9fd563d refactor: task 50 - simplify loop
+Switched to branch 'feature/bisect-demo'
+```
