@@ -80,3 +80,24 @@ Dropped refs/stash@{0} (2ba479508404be052769f46614b5495f8f436dd2)
 
 $ git stash list   # после pop (пусто)
 ```
+
+## Task 47 — git rebase -i
+Команда: `git rebase -i HEAD~4`, у коммитов 2–4 `pick` заменён на `squash`.
+### До
+```text
+9e19b1e docs: task 47 - small commit 4
+25df8af docs: task 47 - small commit 3
+996d029 docs: task 47 - small commit 2
+f0eb695 docs: task 47 - small commit 1
+607fd73 docs: task 46 - add stash notes
+5a586c7 feat: task 46 - git stash description
+```
+### После
+```text
+867d572 docs: task 47 - squash four commits
+607fd73 docs: task 46 - add stash notes
+5a586c7 feat: task 46 - git stash description
+ffe8739 feat: task 45 - library with unit tests
+911a0d0 feat: task 44 - todo list
+216fdcd feat: task 43 - catch order
+```
