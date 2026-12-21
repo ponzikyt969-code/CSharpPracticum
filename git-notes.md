@@ -148,3 +148,42 @@ Date:   Tue Dec 22 00:40:00 2026 +0300
  23 files changed, 936 insertions(+)
 ```
 Отправка тега: `git push origin v1.0.0`.
+
+## Task 49 — reflog
+```text
+$ git log --oneline -3
+d2cbac0 docs: task 49 - commit to be restored
+c5e59c1 feat: task 49 - git reflog description
+67c9915 docs: task 48 - add tag notes
+
+$ git reset --hard HEAD~1
+HEAD is now at c5e59c1 feat: task 49 - git reflog description
+
+$ git log --oneline -3
+c5e59c1 feat: task 49 - git reflog description
+67c9915 docs: task 48 - add tag notes
+cc502a2 Merge branch 'level-3'
+
+$ git reflog -5
+c5e59c1 HEAD@{0}: reset: moving to HEAD~1
+d2cbac0 HEAD@{1}: commit: docs: task 49 - commit to be restored
+c5e59c1 HEAD@{2}: commit: feat: task 49 - git reflog description
+67c9915 HEAD@{3}: commit: docs: task 48 - add tag notes
+cc502a2 HEAD@{4}: merge main: Fast-forward
+
+$ git reset --hard d2cbac0
+HEAD is now at d2cbac0 docs: task 49 - commit to be restored
+
+$ git log --oneline -3
+d2cbac0 docs: task 49 - commit to be restored
+c5e59c1 feat: task 49 - git reflog description
+67c9915 docs: task 48 - add tag notes
+
+$ git reflog -6
+d2cbac0 HEAD@{0}: reset: moving to d2cbac0
+c5e59c1 HEAD@{1}: reset: moving to HEAD~1
+d2cbac0 HEAD@{2}: commit: docs: task 49 - commit to be restored
+c5e59c1 HEAD@{3}: commit: feat: task 49 - git reflog description
+67c9915 HEAD@{4}: commit: docs: task 48 - add tag notes
+cc502a2 HEAD@{5}: merge main: Fast-forward
+```
