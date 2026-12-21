@@ -101,3 +101,50 @@ ffe8739 feat: task 45 - library with unit tests
 911a0d0 feat: task 44 - todo list
 216fdcd feat: task 43 - catch order
 ```
+
+## Task 48 — tags
+```text
+$ git tag -a v1.0.0 -m "Release v1.0.0"
+$ git tag
+v1.0.0
+
+$ git show v1.0.0 --stat
+tag v1.0.0
+Tagger: Кирилл Усков <yskovkirill66@gmail.com>
+Date:   Tue Dec 22 00:40:02 2026 +0300
+
+Release v1.0.0
+
+commit cc502a2d12d463fcee1a0cc0b74dead299f0eeb5
+Merge: 749de27 88123d4
+Author: Кирилл Усков <yskovkirill66@gmail.com>
+Date:   Tue Dec 22 00:40:00 2026 +0300
+
+    Merge branch 'level-3'
+
+ CSharpPracticum.Tests/CSharpPracticum.Tests.csproj | 18 +++++
+ CSharpPracticum.Tests/LibraryTests.cs              | 75 +++++++++++++++++++
+ CSharpPracticum/Tasks/Level3/Library/Book.cs       | 16 +++++
+ .../Tasks/Level3/Library/BookLibrary.cs            | 42 +++++++++++
+ CSharpPracticum/Tasks/Level3/Library/Reader.cs     | 18 +++++
+ CSharpPracticum/Tasks/Level3/Task36_Duplicates.cs  | 52 ++++++++++++++
+ CSharpPracticum/Tasks/Level3/Task37_Fibonacci.cs   | 59 +++++++++++++++
+ .../Tasks/Level3/Task38_ListBenchmark.cs           | 57 +++++++++++++++
+ .../Tasks/Level3/Task39_EvenGenerator.cs           | 38 ++++++++++
+ .../Tasks/Level3/Task40_AsyncDownload.cs           | 49 +++++++++++++
+ CSharpPracticum/Tasks/Level3/Task41_WhenAll.cs     | 47 ++++++++++++
+ .../Tasks/Level3/Task42_Cancellation.cs            | 46 ++++++++++++
+ CSharpPracticum/Tasks/Level3/Task43_CatchOrder.cs  | 72 +++++++++++++++++++
+ CSharpPracticum/Tasks/Level3/Task44_TodoApp.cs     | 84 ++++++++++++++++++++++
+ CSharpPracticum/Tasks/Level3/Task45_LibraryDemo.cs | 47 ++++++++++++
+ CSharpPracticum/Tasks/Level3/Task46_GitStash.cs    | 20 ++++++
+ CSharpPracticum/Tasks/Level3/Task47_GitRebase.cs   | 20 ++++++
+ CSharpPracticum/Tasks/Level3/TodoList/TaskItem.cs  | 14 ++++
+ .../Tasks/Level3/TodoList/TaskRepository.cs        | 80 +++++++++++++++++++++
+ .../Tasks/Level3/TodoList/TaskService.cs           | 29 ++++++++
+ Practicum.sln                                      |  6 ++
+ docs/squash-demo.md                                |  4 ++
+ git-notes.md                                       | 43 +++++++++++
+ 23 files changed, 936 insertions(+)
+```
+Отправка тега: `git push origin v1.0.0`.
