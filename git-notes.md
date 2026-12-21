@@ -58,3 +58,46 @@ Automatic merge failed; fix conflicts and then commit the result.
 ```
 ### What I learned
 Конфликт возникает, когда две ветки меняют одну и ту же строку. Нужно выбрать итоговый текст, убрать маркеры, сделать git add и commit.
+
+## Task 46 — git stash
+```text
+$ git stash
+Saved working directory and index state WIP on level-3: 5a586c7 feat: task 46 - git stash description
+
+$ git stash list   # после stash
+stash@{0}: WIP on level-3: 5a586c7 feat: task 46 - git stash description
+
+$ git switch main && git switch level-3
+$ git stash pop
+On branch level-3
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (2ba479508404be052769f46614b5495f8f436dd2)
+
+$ git stash list   # после pop (пусто)
+```
+
+## Task 47 — git rebase -i
+Команда: `git rebase -i HEAD~4`, у коммитов 2–4 `pick` заменён на `squash`.
+### До
+```text
+9e19b1e docs: task 47 - small commit 4
+25df8af docs: task 47 - small commit 3
+996d029 docs: task 47 - small commit 2
+f0eb695 docs: task 47 - small commit 1
+607fd73 docs: task 46 - add stash notes
+5a586c7 feat: task 46 - git stash description
+```
+### После
+```text
+867d572 docs: task 47 - squash four commits
+607fd73 docs: task 46 - add stash notes
+5a586c7 feat: task 46 - git stash description
+ffe8739 feat: task 45 - library with unit tests
+911a0d0 feat: task 44 - todo list
+216fdcd feat: task 43 - catch order
+```
