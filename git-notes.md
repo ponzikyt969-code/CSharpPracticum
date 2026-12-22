@@ -62,7 +62,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 ## Task 35 — Branches & PR
 Коммит `chore: add gitignore and editorconfig` — первый в истории репозитория.
 ### PR link
-(вставить ссылку после создания Pull Request из feature/task-35 в main)
+https://github.com/ponzikyt969-code/CSharpPracticum/pull/1
 ### Rebase result
 Ветка feature/rebase-demo, команда `git rebase -i HEAD~3` (squash).
 
