@@ -59,6 +59,30 @@ Automatic merge failed; fix conflicts and then commit the result.
 ### What I learned
 Конфликт возникает, когда две ветки меняют одну и ту же строку. Нужно выбрать итоговый текст, убрать маркеры, сделать git add и commit.
 
+## Task 35 — Branches & PR
+Коммит `chore: add gitignore and editorconfig` — первый в истории репозитория.
+### PR link
+(вставить ссылку после создания Pull Request из feature/task-35 в main)
+### Rebase result
+Ветка feature/rebase-demo, команда `git rebase -i HEAD~3` (squash).
+
+До:
+```text
+165c8a7 docs: task 35 - rebase demo step 3
+08039d5 docs: task 35 - rebase demo step 2
+6d1bb6a docs: task 35 - rebase demo step 1
+7db1dd0 Merge branch 'level-2'
+dd6e92c feat: task 34 - linq word groups
+```
+После (git log --oneline):
+```text
+11f0f3e docs: task 35 - squash rebase demo
+7db1dd0 Merge branch 'level-2'
+dd6e92c feat: task 34 - linq word groups
+5e2d1b3 feat: task 33 - linq employees
+4f74345 feat: task 32 - temperature validation
+```
+
 ## Task 46 — git stash
 ```text
 $ git stash

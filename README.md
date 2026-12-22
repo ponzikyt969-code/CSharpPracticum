@@ -51,7 +51,7 @@ dotnet test
 | 32 | Свойства с валидацией (Temperature) | выполнено |
 | 33 | LINQ: сотрудники | выполнено |
 | 34 | LINQ: слова по первой букве | выполнено |
-| 35 | Git: PR, Conventional Commits, rebase | в работе (ждёт Pull Request) |
+| 35 | Git: PR, Conventional Commits, rebase | выполнено |
 | 36 | Дубликаты в List | выполнено |
 | 37 | Мемоизация Фибоначчи | выполнено |
 | 38 | List&lt;T> и LinkedList&lt;T> | выполнено |
