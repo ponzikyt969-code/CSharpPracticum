@@ -5,3 +5,9 @@ obj/
 *.user
 *.suo
 tasks.json
+
+*.mdf
+*.ldf
+*.bak
+.env
+appsettings.Development.json
